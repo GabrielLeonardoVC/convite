@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Especial ✨</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --rose: #c9797a;
+            --rose-light: #e8b4b5;
+            --rose-pale: #f5e6e6;
+            --gold: #c9a96e;
+            --gold-light: #e8d5b0;
+            --deep: #1a1015;
+            --mid: #3a2030;
+            --cream: #faf5f0;
+            --text-soft: #7a5c65;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+        }
+
+        body {
+            background: var(--deep);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ---- PARTÍCULAS ---- */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ---- SEÇÕES ---- */
+        .section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* ---- FUNDO GRADIENTE ROTATIVO ---- */
+        .section::before {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            background: conic-gradient(from var(--angle, 0deg) at 50% 50%,
+                    rgba(201, 121, 122, 0.08) 0deg,
+                    rgba(201, 169, 110, 0.05) 90deg,
+                    rgba(58, 32, 48, 0.1) 180deg,
+                    rgba(201, 121, 122, 0.08) 360deg);
+            animation: rotateBg 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes rotateBg {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ---- CONTEÚDO CENTRAL ---- */
+        .center-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        /* ---- SCROLL INDICATOR ---- */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 10;
+            animation: fadeInUp 1s ease 1.5s both;
+        }
+
+        .scroll-indicator span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--rose-light);
+            opacity: 0.6;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 1.5px solid var(--rose-light);
+            border-bottom: 1.5px solid var(--rose-light);
+            transform: rotate(45deg);
+            animation: bounceDown 1.4s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes bounceDown {
+
+            0%,
+            100% {
+                transform: rotate(45deg) translateY(0);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: rotate(45deg) translateY(8px);
+                opacity: 1;
+            }
+        }
+
+        /* ---- SEÇÃO 1: "Está pronto?" ---- */
+        #s1 .big-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 6vw, 5rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--cream);
+            line-height: 1.2;
+            animation: fadeSlideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        #s1 .big-question em {
+            font-style: normal;
+            color: var(--rose-light);
+            display: block;
+            font-size: 1.15em;
+        }
+
+        #s1 .subtitle {
+            margin-top: 1.2rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            animation: fadeSlideUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        /* ---- DECORAÇÃO FLORAL SVG ---- */
+        .floral-deco {
+            position: absolute;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .floral-deco.tl {
+            top: -5%;
+            left: -5%;
+            width: 40vmin;
+            transform: rotate(-20deg);
+        }
+
+        .floral-deco.br {
+            bottom: -5%;
+            right: -5%;
+            width: 40vmin;
+            transform: rotate(160deg);
+        }
+
+        /* ---- SEÇÃO 2: "Então se prepare..." ---- */
+        #s2 .prepare-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5.5vw, 4.5rem);
+            color: var(--cream);
+            font-weight: 700;
+            animation: fadeSlideUp 1s ease both;
+            opacity: 0;
+            transition: opacity 0.1s;
+        }
+
+        #s2 .prepare-text .highlight {
+            color: var(--gold);
+            display: block;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* ---- SEÇÃO 3: CONTAGEM REGRESSIVA ---- */
+        #s3 .countdown-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--rose-light);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: none;
+        }
+
+        .countdown-grid {
+            display: flex;
+            gap: clamp(1rem, 4vw, 3rem);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .countdown-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .countdown-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 600;
+            color: var(--cream);
+            line-height: 1;
+            position: relative;
+            opacity: 0;
+        }
+
+        .countdown-number::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .countdown-unit-label {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            opacity: 0;
+        }
+
+        /* ---- SEÇÕES 4, 5, 6: NÚMEROS 3, 2, 1 ---- */
+        .big-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(10rem, 35vw, 28rem);
+            font-weight: 600;
+            line-height: 0.85;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+        }
+
+        .big-number.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .num-3 {
+            color: var(--rose-light);
+            text-shadow: 0 0 80px rgba(201, 121, 122, 0.3);
+        }
+
+        .num-2 {
+            color: var(--gold-light);
+            text-shadow: 0 0 80px rgba(201, 169, 110, 0.3);
+        }
+
+        .num-1 {
+            color: var(--cream);
+            text-shadow: 0 0 120px rgba(250, 245, 240, 0.4);
+        }
+
+        .number-ring {
+            position: absolute;
+            inset: -15%;
+            border-radius: 50%;
+            border: 1px solid currentColor;
+            opacity: 0.1;
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseRing {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 0.2;
+            }
+        }
+
+        /* ---- SEÇÃO 7: CONVITE PRINCIPAL ---- */
+        #s7 {
+            background: var(--cream);
+            flex-direction: column;
+        }
+
+        #s7::before {
+            display: none;
+        }
+
+        .invite-wrapper {
+            max-width: 700px;
+            width: 95%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .invite-card {
+            background: white;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow:
+                0 4px 6px rgba(0, 0, 0, 0.05),
+                0 20px 60px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(201, 169, 110, 0.15);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .invite-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .invite-header {
+            background: linear-gradient(135deg, var(--deep) 0%, var(--mid) 100%);
+            padding: 3.5rem 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .invite-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(201, 121, 122, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(201, 169, 110, 0.1) 0%, transparent 60%);
+        }
+
+        .invite-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            padding: 0.4rem 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .invite-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            color: var(--cream);
+            font-weight: 300;
+            line-height: 1;
+            font-style: italic;
+            position: relative;
+        }
+
+        .invite-subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--rose-light);
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        /* FOTO */
+        .invite-photo-wrap {
+            display: flex;
+            justify-content: center;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .invite-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .invite-photo-placeholder {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+            border: 4px solid white;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        /* CORPO */
+        .invite-body {
+            padding: 2.5rem 3rem 3rem;
+            background: white;
+        }
+
+        .invite-body .yay {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--text-soft);
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .invite-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border: 1px solid #f0e8e8;
+            border-radius: 1px;
+        }
+
+        .detail-item {
+            padding: 1.6rem 1.5rem;
+            position: relative;
+        }
+
+        .detail-item:nth-child(1) {
+            border-right: 1px solid #f0e8e8;
+            border-bottom: 1px solid #f0e8e8;
+        }
+
+        .detail-item:nth-child(2) {
+            border-bottom: 1px solid #f0e8e8;
+        }
+
+        .detail-item:nth-child(3) {
+            border-right: 1px solid #f0e8e8;
+            border-bottom: 1px solid #f0e8e8;
+        }
+
+        .detail-item:nth-child(4) {
+            border-bottom: 1px solid #f0e8e8;
+        }
+
+        .detail-item:nth-child(5) {
+            grid-column: 1 / -1;
+        }
+
+        .detail-icon {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .detail-label {
+            font-size: 0.55rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .detail-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--deep);
+            font-weight: 600;
+            line-height: 1.3;
+            display: block;
+        }
+
+        .detail-sub {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            margin-top: 0.2rem;
+            display: block;
+            line-height: 1.4;
+        }
+
+        /* CONFIRMAR PRESENÇA */
+        .confirm-section {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        .confirm-note {
+            font-size: 0.72rem;
+            color: var(--text-soft);
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .confirm-note strong {
+            color: var(--rose);
+            font-weight: 500;
+        }
+
+        .btn-confirm {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--deep) 0%, var(--mid) 100%);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-confirm::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .btn-confirm:hover::before {
+            opacity: 1;
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 121, 122, 0.3);
+        }
+
+        .btn-confirm span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* MAPA */
+        .map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.68rem;
+            color: var(--rose);
+            text-decoration: none;
+            margin-top: 1rem;
+            letter-spacing: 0.05em;
+            transition: opacity 0.2s;
+        }
+
+        .map-link:hover {
+            opacity: 0.7;
+        }
+
+        /* FOOTER CARD */
+        .invite-footer {
+            background: linear-gradient(135deg, #f9f3f3 0%, #fdf8f0 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid #f0e8e8;
+        }
+
+        .invite-footer p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--text-soft);
+            font-style: italic;
+        }
+
+        /* ---- CONFETTI ---- */
+        .confetti-piece {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            top: -20px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall linear forwards;
+            border-radius: 1px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg) translateX(var(--drift));
+                opacity: 0;
+            }
+        }
+
+        /* ---- ANIMAÇÕES GERAIS ---- */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* ---- LINHA DECORATIVA ---- */
+        .deco-line {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 1.5rem auto;
+            display: block;
+        }
+
+        /* ---- GLITTER EFFECT ON INVITE ---- */
+        .glitter-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* PHOTO  */
+        .photo-ring {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 1px dashed rgba(201, 169, 110, 0.5);
+            animation: spinSlow 12s linear infinite;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes spinSlow {
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            .invite-header {
+                padding: 2.5rem 1.5rem 2rem;
+            }
+
+            .invite-body {
+                padding: 2rem 1.5rem 2rem;
+            }
+
+            .invite-details {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item:nth-child(1) {
+                border-right: none;
+            }
+
+            .detail-item:nth-child(3) {
+                border-right: none;
+            }
+
+            .detail-item:nth-child(5) {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- SEÇÃO 1: Está pronto? -->
+    <section class="section" id="s1">
+        <svg class="floral-deco tl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" stroke="#c9797a" stroke-width="0.5" />
+            <circle cx="100" cy="100" r="60" stroke="#c9a96e" stroke-width="0.5" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3"
+                transform="rotate(60 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3"
+                transform="rotate(120 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(180 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(240 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(300 100 100)" />
+            <circle cx="100" cy="100" r="10" fill="#e8b4b5" opacity="0.6" />
+        </svg>
+        <svg class="floral-deco br" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" stroke="#c9797a" stroke-width="0.5" />
+            <circle cx="100" cy="100" r="60" stroke="#c9a96e" stroke-width="0.5" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3"
+                transform="rotate(60 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9797a" opacity="0.3"
+                transform="rotate(120 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(180 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(240 100 100)" />
+            <path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="#c9a96e" opacity="0.3"
+                transform="rotate(300 100 100)" />
+            <circle cx="100" cy="100" r="10" fill="#e8b4b5" opacity="0.6" />
+        </svg>
+        <div class="center-content">
+            <p class="big-question">Você está<br><em>pronto(a) para a<br>grande novidade?</em></p>
+            <span class="deco-line"></span>
+            <p class="subtitle">Uma mensagem muito especial aguarda você!</p>
+            <br>
+        </div>
+        <div class="scroll-indicator">
+            <span>Desça para descobrir</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: Então se prepare -->
+    <section class="section" id="s2">
+        <svg class="floral-deco tl" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="90" stroke="#c9a96e" stroke-width="0.4" stroke-dasharray="4 8" />
+            <circle cx="100" cy="100" r="70" stroke="#c9797a" stroke-width="0.4" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9a96e" opacity="0.4" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9a96e" opacity="0.4" transform="rotate(45 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9797a" opacity="0.4" transform="rotate(90 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9797a" opacity="0.4" transform="rotate(135 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9a96e" opacity="0.4" transform="rotate(180 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9a96e" opacity="0.4" transform="rotate(225 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9797a" opacity="0.4" transform="rotate(270 100 100)" />
+            <path d="M100 10 L107 40 L100 30 L93 40Z" fill="#c9797a" opacity="0.4" transform="rotate(315 100 100)" />
+        </svg>
+        <div class="center-content">
+            <p class="prepare-text" id="prepare-text">
+                Então se<br><span class="highlight">prepare...</span>
+            </p>
+            <span class="deco-line"></span>
+        </div>
+        <div class="scroll-indicator">
+            <span>Continue descendo</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: CONTAGEM REGRESSIVA ATÉ O ANIVERSÁRIO -->
+    <section class="section" id="s3">
+        <div class="center-content">
+            <p class="countdown-label" id="countdown-label">Faltam:</p>
+            <div class="countdown-grid" id="countdown-grid">
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-days">--</span>
+                    <span class="countdown-unit-label">dias</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-hours">--</span>
+                    <span class="countdown-unit-label">horas</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-min">--</span>
+                    <span class="countdown-unit-label">minutos</span>
+                </div>
+                <div class="countdown-unit">
+                    <span class="countdown-number" id="cd-sec">--</span>
+                    <span class="countdown-unit-label">segundos</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Já está chegando...</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: 3 -->
+    <section class="section" id="s4">
+        <div class="center-content">
+            <div class="big-number num-3" id="num3">
+                3
+                <div class="number-ring"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 5: 2 -->
+    <section class="section" id="s5">
+        <div class="center-content">
+            <div class="big-number num-2" id="num2">
+                2
+                <div class="number-ring"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 6: 1 -->
+    <section class="section" id="s6">
+        <div class="center-content">
+            <div class="big-number num-1" id="num1">
+                1
+                <div class="number-ring"></div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>E aí está...</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 7: CONVITE -->
+    <section class="section" id="s7">
+        <div class="invite-wrapper">
+            <div class="invite-card" id="invite-card">
+                <!-- HEADER -->
+                <div class="invite-header">
+                    <div class="glitter-overlay"></div>
+                    <div class="invite-badge">Você está convidado(a) para o</div>
+                    <h1 class="invite-name">Meu Aniversário</h1>
+                    <p class="invite-subtitle">Uma celebração muito especial ✦ 05 de junho</p>
+                </div>
+
+                <!-- FOTO -->
+                <div class="invite-photo-wrap">
+                    <div style="position:relative;">
+                        <div class="photo-ring"></div>
+                        <img id="invite-photo" class="invite-photo" src="assets/imagem.jpeg"
+                            alt="Foto do Convite">
+                    </div>
+                </div>
+
+
+                <!-- BODY -->
+                <div class="invite-body">
+                    <p class="yay">
+                        Com alegria e carinho, você é convidado(a) para<br>
+                        celebrar esse dia tão especial juntos!🌟
+                    </p>
+
+                    <div class="invite-details">
+                        <div class="detail-item">
+                            <span class="detail-icon">📅</span>
+                            <span class="detail-label">Data</span>
+                            <span class="detail-value">05 de Junho</span>
+                            <span class="detail-sub">Quinta-feira, 2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🕐</span>
+                            <span class="detail-label">Horário</span>
+                            <span class="detail-value">11h00</span>
+                            <span class="detail-sub">A confirmar</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">📍</span>
+                            <span class="detail-label">Local</span>
+                            <span class="detail-value">Bella Parma</span>
+                            <span class="detail-sub">Unidade 2 — Jundiaí/SP</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">✉️</span>
+                            <span class="detail-label">Confirmar até</span>
+                            <span class="detail-value">02 de Junho</span>
+                            <span class="detail-sub">Não deixa para última hora! 😄</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">🗺️</span>
+                            <span class="detail-label">Endereço completo</span>
+                            <span class="detail-value" style="font-size:1.05rem;">Restaurante Bella Parma</span>
+                            <span class="detail-sub">R. do Retiro, 1454 — Jardim Paris<br>Jundiaí — SP ·
+                                13209-201</span>
+                            <a class="map-link"
+                                href="https://maps.google.com/?q=R.+do+Retiro,+1454+Jardim+Paris+Jundiaí+SP"
+                                target="_blank">
+                                📌 Ver no Google Maps
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="confirm-section">
+                        <p class="confirm-note">Confirme sua presença até o dia <strong>02/06</strong> para não perder
+                            Esse dia incrível! 🎉</p>
+                        <button class="btn-confirm" onclick="confirmarPresenca()">
+                            <span>✓ &nbsp; Confirmar Presença</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FOOTER -->
+                <div class="invite-footer">
+                    <p>"Espero por você lá!"✨</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ---- PARTICLES ----
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = -Math.random() * 0.4 - 0.1;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = Math.random() > 0.5 ? '201,121,122' : '201,169,110';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < -5) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color},${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ---- COUNTDOWN ----
+        function updateCountdown() {
+            const target = new Date(2026, 5, 5, 11, 0, 0); 
+            const now = new Date();
+            const diff = target.getTime() - now.getTime();
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '🎉';
+                document.getElementById('cd-hours').textContent = '🎂';
+                document.getElementById('cd-min').textContent = '✨';
+                document.getElementById('cd-sec').textContent = '🥂';
+                return;
+            }
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+            document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
+            document.getElementById('cd-sec').textContent = String(s).padStart(2, '0');
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ---- SCROLL OBSERVER ----
+        const observerOptions = { threshold: 0.4 };
+
+        ['num3', 'num2', 'num1'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                const obs = new IntersectionObserver(entries => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            el.classList.add('visible');
+                            el.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1)';
+                        } else {
+                            el.classList.remove('visible');
+                        }
+                    });
+                }, observerOptions);
+                obs.observe(el);
+            }
+        });
+
+        const prepareText = document.getElementById('prepare-text');
+        if (prepareText) {
+            const obsPrep = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        prepareText.style.opacity = '1';
+                        prepareText.style.animation = 'fadeSlideUp 1s cubic-bezier(0.16,1,0.3,1) both';
+                    }
+                });
+            }, { threshold: 0.5 });
+            obsPrep.observe(prepareText);
+        }
+
+        const s3 = document.getElementById('s3');
+        if (s3) {
+            const obsS3 = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        const label = document.getElementById('countdown-label');
+                        if (label) {
+                            label.style.animation = 'fadeSlideUp 0.8s ease 0.2s both';
+                            label.style.opacity = '0';
+                            setTimeout(() => { label.style.opacity = '1'; }, 100);
+                        }
+
+                        document.querySelectorAll('.countdown-number').forEach((el, i) => {
+                            el.style.animation = `fadeSlideUp 0.8s cubic-bezier(0.16,1,0.3,1) ${0.2 + i * 0.1}s both`;
+                            el.style.opacity = '0';
+                            setTimeout(() => { el.style.opacity = '1'; }, 200 + i * 100);
+                        });
+                        document.querySelectorAll('.countdown-unit-label').forEach((el, i) => {
+                            setTimeout(() => {
+                                el.style.opacity = '0.5';
+                                el.style.transition = 'opacity 0.5s ease';
+                            }, 400 + i * 100);
+                        });
+                    }
+                });
+            }, { threshold: 0.4 });
+            obsS3.observe(s3);
+        }
+
+        const card = document.getElementById('invite-card');
+        if (card) {
+            const obsCard = new IntersectionObserver(entries => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        card.classList.add('visible');
+                        setTimeout(() => launchConfetti(), 800);
+                    }
+                });
+            }, { threshold: 0.2 });
+            obsCard.observe(card);
+        }
+
+        // ---- CONFETTI ----
+        function launchConfetti() {
+            const colors = ['#c9797a', '#c9a96e', '#e8b4b5', '#e8d5b0', '#f5e6e6', '#faf5f0', '#3a2030'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        width: ${Math.random() * 8 + 4}px;
+        height: ${Math.random() * 8 + 4}px;
+        animation-duration: ${Math.random() * 2 + 2}s;
+        animation-delay: ${Math.random() * 0.5}s;
+        --drift: ${(Math.random() - 0.5) * 200}px;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '1px'};
+        opacity: 0.9;
+      `;
+                    document.body.appendChild(piece);
+                    setTimeout(() => piece.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // ---- CONFIRMAR PRESENÇA (ATUALIZADO) ----
+        function confirmarPresenca() {
+            const btn = document.querySelector('.btn-confirm');
+            if (btn) {
+                btn.innerHTML = '<span>🚀 &nbsp; Redirecionando...</span>';
+                btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                btn.disabled = true;
+            }
+            
+            // Solta os confetes festivos
+            launchConfetti();
+            setTimeout(launchConfetti, 600);
+
+            // Aguarda 1.2 segundos para o convidado ver a animação antes de abrir o WhatsApp
+            setTimeout(() => {
+                const numeroTelefone = "5511972119957";
+                const textoMensagem = encodeURIComponent("Olá Ana! Estou passando para confirmar minha presença no seu aniversário! :) ");
+                const urlWhatsapp = `https://wa.me/${numeroTelefone}?text=${textoMensagem}`;
+                
+                // Abre o WhatsApp em uma nova aba
+                window.open(urlWhatsapp, '_blank');
+
+                // Atualiza o texto do botão caso ele decida voltar para a página do convite
+                if (btn) {
+                    btn.innerHTML = '<span>🎉 &nbsp; Presença Confirmada!</span>';
+                }
+            }, 1200);
+        }
+
+        // Fallback da foto
+        const img = document.getElementById('invite-photo');
+        if (img) {
+            img.addEventListener('error', function () {
+                const fallbackElement = document.getElementById('photo-fallback');
+                if (fallbackElement) {
+                    fallbackElement.style.display = 'flex';
+                }
+                img.style.display = 'none';
+            });
+        }
+</script>
+</body>
+
+</html>

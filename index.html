@@ -477,6 +477,11 @@
 
         .detail-item:nth-child(5) {
             grid-column: 1 / -1;
+            border-bottom: 1px solid #f0e8e8;
+        }
+
+        .detail-item:nth-child(6) {
+            grid-column: 1 / -1;
         }
 
         .detail-icon {
@@ -509,6 +514,40 @@
             margin-top: 0.2rem;
             display: block;
             line-height: 1.4;
+        }
+
+        /* AVISO DE DIVISÃO DA CONTA */
+        .split-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            background: linear-gradient(135deg, #fff8f0 0%, #fff3f3 100%);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-left: 3px solid var(--gold);
+            border-radius: 2px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .split-notice-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .split-notice-text {
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            line-height: 1.65;
+        }
+
+        .split-notice-text strong {
+            color: var(--deep);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.82rem;
         }
 
         /* CONFIRMAR PRESENÇA */
@@ -719,6 +758,10 @@
             .detail-item:nth-child(5) {
                 grid-column: 1;
             }
+
+            .detail-item:nth-child(6) {
+                grid-column: 1;
+            }
         }
     </style>
 </head>
@@ -889,12 +932,11 @@
                     </div>
                 </div>
 
-
                 <!-- BODY -->
                 <div class="invite-body">
                     <p class="yay">
                         Com alegria e carinho, você é convidado(a) para<br>
-                        celebrar esse dia tão especial juntos!🌟
+                        celebrar esse dia tão especial juntos! 🌟
                     </p>
 
                     <div class="invite-details">
@@ -902,13 +944,13 @@
                             <span class="detail-icon">📅</span>
                             <span class="detail-label">Data</span>
                             <span class="detail-value">05 de Junho</span>
-                            <span class="detail-sub">Quinta-feira, 2025</span>
+                            <span class="detail-sub">Quinta-feira, 2026</span>
                         </div>
                         <div class="detail-item">
-                            <span class="detail-icon">🕐</span>
+                            <span class="detail-icon">🍽️</span>
                             <span class="detail-label">Horário</span>
-                            <span class="detail-value">11h00</span>
-                            <span class="detail-sub">A confirmar</span>
+                            <span class="detail-value">19h30</span>
+                            <span class="detail-sub">Jantar — pontual! 😊</span>
                         </div>
                         <div class="detail-item">
                             <span class="detail-icon">📍</span>
@@ -920,25 +962,38 @@
                             <span class="detail-icon">✉️</span>
                             <span class="detail-label">Confirmar até</span>
                             <span class="detail-value">02 de Junho</span>
-                            <span class="detail-sub">Não deixa para última hora! 😄</span>
+                            <span class="detail-sub">Prazo impreterivelmente! ⚠️</span>
                         </div>
                         <div class="detail-item">
                             <span class="detail-icon">🗺️</span>
                             <span class="detail-label">Endereço completo</span>
                             <span class="detail-value" style="font-size:1.05rem;">Restaurante Bella Parma</span>
-                            <span class="detail-sub">R. do Retiro, 1454 — Jardim Paris<br>Jundiaí — SP ·
-                                13209-201</span>
+                            <span class="detail-sub">R. do Retiro, 1454 — Jardim Paris<br>Jundiaí — SP · 13209-201</span>
                             <a class="map-link"
                                 href="https://maps.google.com/?q=R.+do+Retiro,+1454+Jardim+Paris+Jundiaí+SP"
                                 target="_blank">
                                 📌 Ver no Google Maps
                             </a>
                         </div>
+                        <div class="detail-item">
+                            <span class="detail-icon">💳</span>
+                            <span class="detail-label">Informação importante</span>
+                            <span class="detail-value" style="font-size:1rem;">Divisão da conta</span>
+                            <span class="detail-sub">Farei a reserva da mesa para todos nós. Ao final da noite, o valor total consumido será <strong style="color:var(--deep);">dividido igualmente entre os convidados presentes</strong>. Venha preparado(a)! 🥂</span>
+                        </div>
+                    </div>
+
+                    <!-- AVISO DESTAQUE -->
+                    <div class="split-notice">
+                        <span class="split-notice-icon">⚠️</span>
+                        <p class="split-notice-text">
+                            <strong>Atenção: confirmação obrigatória até 02/06!</strong>
+                            Preciso saber o número exato de pessoas para fazer a reserva. Quem não confirmar até essa data não poderá garantir lugar na mesa. Não deixe para a última hora! 😄
+                        </p>
                     </div>
 
                     <div class="confirm-section">
-                        <p class="confirm-note">Confirme sua presença até o dia <strong>02/06</strong> para não perder
-                            Esse dia incrível! 🎉</p>
+                        <p class="confirm-note">Confirme sua presença até o dia <strong>02/06</strong> — sem falta! 🎉</p>
                         <button class="btn-confirm" onclick="confirmarPresenca()">
                             <span>✓ &nbsp; Confirmar Presença</span>
                         </button>
@@ -947,7 +1002,7 @@
 
                 <!-- FOOTER -->
                 <div class="invite-footer">
-                    <p>Espero por você lá!✨</p>
+                    <p>Espero por você lá! ✨</p>
                 </div>
             </div>
         </div>
@@ -1001,7 +1056,7 @@
 
         // ---- COUNTDOWN ----
         function updateCountdown() {
-            const target = new Date(2026, 5, 5, 11, 0, 0); 
+            const target = new Date(2026, 5, 5, 19, 30, 0);
             const now = new Date();
             const diff = target.getTime() - now.getTime();
 
@@ -1023,7 +1078,7 @@
             document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
             document.getElementById('cd-sec').textContent = String(s).padStart(2, '0');
         }
-        
+
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
@@ -1110,23 +1165,23 @@
                     const piece = document.createElement('div');
                     piece.className = 'confetti-piece';
                     piece.style.cssText = `
-        left: ${Math.random() * 100}vw;
-        background: ${colors[Math.floor(Math.random() * colors.length)]};
-        width: ${Math.random() * 8 + 4}px;
-        height: ${Math.random() * 8 + 4}px;
-        animation-duration: ${Math.random() * 2 + 2}s;
-        animation-delay: ${Math.random() * 0.5}s;
-        --drift: ${(Math.random() - 0.5) * 200}px;
-        border-radius: ${Math.random() > 0.5 ? '50%' : '1px'};
-        opacity: 0.9;
-      `;
+                        left: ${Math.random() * 100}vw;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        width: ${Math.random() * 8 + 4}px;
+                        height: ${Math.random() * 8 + 4}px;
+                        animation-duration: ${Math.random() * 2 + 2}s;
+                        animation-delay: ${Math.random() * 0.5}s;
+                        --drift: ${(Math.random() - 0.5) * 200}px;
+                        border-radius: ${Math.random() > 0.5 ? '50%' : '1px'};
+                        opacity: 0.9;
+                    `;
                     document.body.appendChild(piece);
                     setTimeout(() => piece.remove(), 4000);
                 }, i * 30);
             }
         }
 
-        // ---- CONFIRMAR PRESENÇA (ATUALIZADO) ----
+        // ---- CONFIRMAR PRESENÇA ----
         function confirmarPresenca() {
             const btn = document.querySelector('.btn-confirm');
             if (btn) {
@@ -1134,21 +1189,17 @@
                 btn.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
                 btn.disabled = true;
             }
-            
-            // Solta os confetes festivos
+
             launchConfetti();
             setTimeout(launchConfetti, 600);
 
-            // Aguarda 1.2 segundos para o convidado ver a animação antes de abrir o WhatsApp
             setTimeout(() => {
                 const numeroTelefone = "5511972119957";
                 const textoMensagem = encodeURIComponent("Olá Ana! Estou passando para confirmar minha presença no seu aniversário! :) ");
                 const urlWhatsapp = `https://wa.me/${numeroTelefone}?text=${textoMensagem}`;
-                
-                // Abre o WhatsApp em uma nova aba
+
                 window.open(urlWhatsapp, '_blank');
 
-                // Atualiza o texto do botão caso ele decida voltar para a página do convite
                 if (btn) {
                     btn.innerHTML = '<span>🎉 &nbsp; Presença Confirmada!</span>';
                 }
@@ -1166,7 +1217,7 @@
                 img.style.display = 'none';
             });
         }
-</script>
+    </script>
 </body>
 
 </html>
